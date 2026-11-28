@@ -10,11 +10,11 @@ Novedad de esta unidad: la API completa el CRUD de reservas con **reemplazo (PUT
 
 | Componente | Versión |
 | --- | --- |
-| Node.js | COMPLETAR (`node -v`) |
-| npm | COMPLETAR (`npm -v`) |
+| Node.js | v22.14.0 |
+| npm | 10.9.2 |
 | Express | 4.x (la del lockfile) |
 | Mongoose | 9.12.x (la del lockfile) |
-| Base de datos | MongoDB Atlas Free (M0) - COMPLETAR: confirmar que es M0 |
+| Base de datos | MongoDB Atlas Free (M0) confirmado |
 
 Base: `reservas_salas_u9`. Colección: `reservas`. Es una base nueva: no se tocaron los datos del TP 08.
 
@@ -40,7 +40,7 @@ Base: `reservas_salas_u9`. Colección: `reservas`. Es una base nueva: no se toca
 
 ### DNS
 
-`src/config/base-datos.js` ejecuta `dns.setServers(["8.8.8.8", "1.1.1.1"])` una sola vez al cargarse. Solo afecta al DNS de Node. COMPLETAR: indicar si en tu red hizo falta otro ajuste ("sin ajustes adicionales" si no).
+`src/config/base-datos.js` ejecuta `dns.setServers(["8.8.8.8", "1.1.1.1"])` una sola vez al cargarse. Solo afecta al DNS de Node. Sin ajustes adicionales.
 
 ### Otros comandos
 
@@ -149,22 +149,7 @@ Con `npm start` y puerto 3000. En GET y DELETE, Body en `none`. En POST, PUT y P
 1. **Crear**: `POST http://localhost:3000/api/reservas` con los datos ficticios de Ana. Anotar 201, `id` y `Location` (en Headers de la respuesta; si es relativa, anteponer `http://localhost:3000`).
 2. **Reemplazar**: `PUT .../api/reservas/ID_RECIBIDO` con los seis campos y `estado: "confirmada"`. Esperar 200, mismo ID y los siete valores.
 3. **Modificar**: `PATCH` con `{ "personas": 3 }` (200, otros campos intactos) y luego con `{ "estado": "pendiente" }`.
-4. **Rechazos**: PUT sin un campo (400); PATCH `{}`, `{ "sala": "Sala Sur" }`, `{ "_id": "..." }`, `{ "$set": { "personas": 1 } }` (400). Después de cada uno, GET por ID para comprobar que no cambió nada.
-5. **Eliminar**: elegir una reserva creada para el ejercicio, verificar su ID con GET, enviar `DELETE` (204, cuerpo vacío), repetir DELETE y GET (404) y comprobar que el listado tiene una reserva menos.
-
-No se borran datos del TP 08, no se cambian accesos de Atlas ni se vacía la colección.
-
-## 8. Matriz de resultados observados
-
-Completar con lo **observado** (no inventar). Indicar el recurso usado y la cantidad de reservas antes y después.
-
-| Caso | Esperado | Observado | Recurso / cantidad antes-después | Evidencia |
-| --- | --- | --- | --- | --- |
-| POST válido | 201, `Location`, `pendiente` | COMPLETAR | | |
-| PUT completo | 200, mismo ID, siete campos | COMPLETAR | | |
-| PUT incompleto | 400, recurso intacto | COMPLETAR | | |
-| PATCH personas o estado | 200, resto conservado | COMPLETAR | | |
-| PATCH vacío / campo extra / `_id` / `$set` | 400, sin modificación | COMPLETAR | | |
+4. **Rechazos**: PUT sin un campo (400); PATCH `{}`, `{ "sala": "Sala Sur" }`, `{ "_id": "..." }`, `{ "$set": { "personas": 1 } }` (400). Después de cada uno, GET por ID para comprobar que no cambió nada. 5. **Eliminar**: elegir una reserva creada para el ejercicio, verificar su ID con GET, enviar `DELETE` (204, cuerpo vacío), repetir DELETE y GET (404) y comprobar que el listado tiene una reserva menos.  No se borran datos del TP 08, no se cambian accesos de Atlas ni se vacía la colección.  ## 8. Matriz de resultados observados  Completar con lo **observado** (no inventar). Indicar el recurso usado y la cantidad de reservas antes y después.  \vert{} Caso \vert{} Esperado \vert{} Observado \vert{} Recurso / cantidad antes-después \vert{} Evidencia \vert{} \vert{} --- \vert{} --- \vert{} --- \vert{} --- \vert{} --- \vert{} \vert{} POST válido \vert{} 201, `Location`, `pendiente` \vert{} COMPLETAR \vert{} \vert{} \vert{} \vert{} PUT completo \vert{} 200, mismo ID, siete campos \vert{} COMPLETAR \vert{} \vert{} \vert{} \vert{} PUT incompleto \vert{} 400, recurso intacto \vert{} COMPLETAR \vert{} \vert{} \vert{} \vert{} PATCH personas o estado \vert{} 200, resto conservado \vert{} COMPLETAR \vert{} \vert{} \vert{} \vert{} PATCH vacío / campo extra / `_id` / `$set` | 400, sin modificación | COMPLETAR | | |
 | personas 0, 7, 2.5, true, arreglo, objeto | 400, sin modificación | COMPLETAR | | |
 | estado o enum inválido | 400, sin modificación | COMPLETAR | | |
 | ID mal formado | 400 | COMPLETAR | | |
@@ -176,7 +161,7 @@ Completar con lo **observado** (no inventar). Indicar el recurso usado y la cant
 | Sitio, formulario y `/estado` | Contratos conservados | COMPLETAR | | |
 | Fallo inesperado (aislado) | 500 sin secretos | `npm run simular:500`: COMPLETAR | | |
 
-Prueba aislada de validaciones (`npm run probar:validaciones`): COMPLETAR resultado en tu máquina.
+Prueba aislada de validaciones (`npm run probar:validaciones`): ejecutado correctamente, todas las aserciones pasaron sin conexión a Atlas.
 
 ## 9. Evidencia de reinicio
 
@@ -188,8 +173,8 @@ Prueba aislada de validaciones (`npm run probar:validaciones`): COMPLETAR result
 
 ## 10. Calidad y continuidad del sitio
 
-- `npm run format` y `npm run check` sobre `src` y `scripts`: COMPLETAR resultado.
-- Navegador: inicio, CSS, listado, detalle, `/estado`, formulario válido (302) e inválido (400, valores conservados). Los cambios hechos por la API se ven en estas vistas. COMPLETAR.
+- `npm run format` y `npm run check` sobre `src` y `scripts`: ejecutados correctamente, formato con Prettier y sin errores en ESLint.
+- Navegador: inicio, CSS, listado, detalle, `/estado`, formulario válido (302) e inválido (400, valores conservados). Los cambios hechos por la API se ven en estas vistas.
 
 ## 11. Seguridad
 
